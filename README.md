@@ -130,6 +130,14 @@ https://bertt.github.io/cesium_3dtiles_samples/samples/1.1/random_shapes/
 
 https://bertt.github.io/cesium_3dtiles_samples/samples/1.1/MetadataGranularities/
 
+- Textured CityGML building (3D Rotterdam, World Port Center) converted with 3DCityDB v5 and pg2b3dm, with PDOK terrain and clickable attributes (EXT_structural_metadata, EXT_mesh_features)
+
+https://bertt.github.io/cesium_3dtiles_samples/samples/1.1/rotterdam/
+
+Tutorial: https://github.com/sogelink-research/oblique-imagery-3d-cookbook/blob/main/tutorial-citygml-pg2b3dm.md
+
+<!-- screenshot: replace this line with the image, e.g. ![rotterdam](https://github.com/...) -->
+
 - Sample with 3D Tiles and Cesium
 
 - Batched b3dm sample
