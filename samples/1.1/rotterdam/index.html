@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>3D Rotterdam World Port Center - textured 3D Tiles with attributes</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/cesium/1.116.0/Cesium.js"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/cesium/1.116.0/Widgets/widgets.min.css" rel="stylesheet">
+  <style>
+    html, body, #cesiumContainer {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body>
+  <div id="cesiumContainer"></div>
+  <script type="module">
+    const viewer = new Cesium.Viewer("cesiumContainer", {
+      baseLayer: new Cesium.ImageryLayer(new Cesium.OpenStreetMapImageryProvider({ url: "https://tile.openstreetmap.org/" })),
+      baseLayerPicker: false,
+      geocoder: false
+    });
+
+    const terrain = await Cesium.CesiumTerrainProvider.fromUrl("https://api.pdok.nl/kadaster/3d-basisvoorziening/ogc/v1/collections/digitaalterreinmodel/quantized-mesh");
+    viewer.terrainProvider = terrain;
+    viewer.scene.globe.depthTestAgainstTerrain = true;
+
+    const tileset = await Cesium.Cesium3DTileset.fromUrl("tileset.json");
+    viewer.scene.primitives.add(tileset);
+    await viewer.zoomTo(tileset);
+
+    // show the attributes (EXT_structural_metadata) of the clicked surface
+    const handler = new Cesium.ScreenSpaceEventHandler(viewer.scene.canvas);
+    handler.setInputAction((click) => {
+      const feature = viewer.scene.pick(click.position);
+      if (!Cesium.defined(feature) || typeof feature.getPropertyIds !== "function") return;
+      const rows = feature.getPropertyIds()
+        .map((id) => `<tr><th>${id}</th><td>${feature.getProperty(id)}</td></tr>`).join("");
+      viewer.selectedEntity = new Cesium.Entity({
+        name: feature.getProperty("name") || "Feature",
+        description: `<table class="cesium-infoBox-defaultTable">${rows}</table>`
+      });
+    }, Cesium.ScreenSpaceEventType.LEFT_CLICK);
+  </script>
+</body>
+</html>
