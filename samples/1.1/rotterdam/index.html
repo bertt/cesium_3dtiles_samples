@@ -28,6 +28,12 @@
     viewer.terrainProvider = terrain;
     viewer.scene.globe.depthTestAgainstTerrain = true;
 
+    // light from the camera direction, so that the building is lit from every viewing angle
+    viewer.scene.light = new Cesium.DirectionalLight({ direction: viewer.scene.camera.directionWC });
+    viewer.scene.preRender.addEventListener((scene) => {
+      scene.light.direction = Cesium.Cartesian3.clone(scene.camera.directionWC, scene.light.direction);
+    });
+
     const tileset = await Cesium.Cesium3DTileset.fromUrl("tileset.json");
     viewer.scene.primitives.add(tileset);
     await viewer.zoomTo(tileset);
