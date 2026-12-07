@@ -134,8 +134,6 @@ https://bertt.github.io/cesium_3dtiles_samples/samples/1.1/MetadataGranularities
 
 https://bertt.github.io/cesium_3dtiles_samples/samples/1.1/rotterdam/
 
-Tutorial: https://github.com/sogelink-research/oblique-imagery-3d-cookbook/blob/main/tutorial-citygml-pg2b3dm.md
-
 <!-- screenshot: replace this line with the image, e.g. ![rotterdam](https://github.com/...) -->
 
 - Sample with 3D Tiles and Cesium
